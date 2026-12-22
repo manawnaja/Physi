@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>information</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+      * {
+        font-family: "Prompt", serif;
+      }
+      #game-container {
+        display: none;
+      }
+
+     #phone-form-container {
+    margin-top: 50px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    display: block;
+    width: 55%;
+    margin: 0 auto;
+  }
+
+  #phoneForm input {
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    width: calc(100% - 24px);
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+    margin-bottom: 1vw;
+  }
+
+  #phoneForm input:focus {
+    border-color: #b3112e;
+    outline: none;
+  }
+
+  #phoneForm button {
+    padding: 10px 20px;
+    background: #b3112e;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin: 0 auto;
+    margin-top: 1vw;
+    display: block;
+  }
+
+  /* #phoneForm button:hover {
+    background: #b3112e;
+  } */
+
+  #game-container {
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+   width: 70%;
+  }
+
+  #question-container {
+    margin: 20px 0;
+  }
+
+  .choice {
+    display: inline-block;
+    margin: 10px;
+    padding: 15px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    background: #f3f4f6;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+    cursor: pointer;
+    color: #000;
+  }
+
+  .choice:hover {
+    background-color: #b3112e;
+    color:#fff;
+    transform: scale(1.05);
+  }
+
+  .choice img {
+    max-width: 100px;
+    max-height: 100px;
+    display: block;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .choice.selected {
+    background-color: #b3112e;
+    color: #fff;
+  }
+
+.container-botton-b-n {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: 60%;
+  margin: 0 auto;
+}
+
+  #next-button {
+    padding: 10px 20px;
+    background:#b3112e;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    display: block;
+    margin: 0 auto;
+    width: 50%;
+  }
+
+  #next-button:disabled {
+    background: #d6556c;
+    cursor: not-allowed;
+  }
+
+  #next-button:hover:not(:disabled) {
+    background: #c40326;
+  }
+
+#back-button {
+  padding: 10px 20px;
+    background:#b3112e;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    display: block;
+    margin: 0 auto;
+    width: 50%;
+}
+
+#back-button:disabled  {
+  background: #d6556c;
+  cursor: not-allowed;
+} 
+#back-button:hover:not(:disabled) {
+    background: #c40326;
+  }
+
+
+
+  #popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    z-index: 1000;
+  }
+
+  #popup button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  #save-button {
+    background: #34d399;
+    color: #fff;
+  }
+
+  #save-button:hover {
+    background: #059669;
+  }
+
+  #cancel-button {
+    background: #f87171;
+    color: #fff;
+  }
+
+  #cancel-button:hover {
+    background: #e11d48;
+  }
+
+.main-quiz {
+  display: block;
+  width: 80%;
+  margin: 0 auto;
+ 
+}
+h1 {
+  text-align: center;
+text-transform: uppercase;
+}
+
+.container-physi {
+  display: grid;
+  place-items: center;
+  height: 95vh; /* ใช้ความสูงเต็มจอ */
+}
+#choices-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+}
+
+/* detail */
+
+#detail-container {
+  display: block;
+  width: 100%;
+  padding-top: 1vw;
+}
+#detail-input {
+  width: 100%;
+    height: 8vw;
+    display: block;
+}
+#detail-container label, #question-text {
+  display: block;
+  padding-bottom: 1vw;
+  font-weight: 500;
+}
+#game-container h2 {text-align: center;}
+#game-container h2 {
+  text-transform: uppercase;
+}
+
+
+.member-ship-container input {
+    width: max-content !important;
+}
+.sex-section input {
+    width: max-content !important;
+}
+.cotainer-age input {
+    width: max-content !important;
+}
+.cotainer-age {
+    display: block;
+    padding-bottom: .2vw;
+}
+.text-h1 {
+    text-align: center;
+    width: 87%;
+    display: block;
+    margin: 0 auto;
+    padding-bottom: 1.5vw;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.sale-data p {
+ font-weight: 600;
+ line-height: 1;
+ font-size: 1.2rem;
+}
+.member-ship-container p {
+    font-weight: 600;
+ line-height: 1;
+ font-size: 1.2rem;
+}
+
+@media only screen and (max-width: 1300px)  {
+  .br-1  {display: none;}
+ 
+
+}
+
+@media only screen and (max-width: 1024px)  {
+  .main-quiz  {width: 100%;}
+  #choices-container {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+}
+    </style>
+  </head>
+  <body>
+
+<div class="main-quiz">
+
+<div class="container-physi">
+
+
+    <div id="phone-form-container">
+      <h1>physi</h1>
+      <p class="text-h1">
+        แบบฟอร์มสำหรับพนักงาน เพื่อใช้เก็บข้อมูลลักษณะของลูกค้าที่เข้าใช้บริการ <br class="br-1">
+        กรุณากรอกข้อมูลตามความเป็นจริงหรือใกล้เคียงกับความเป็นจริงมากที่สุด
+      </p>
+      <form id="phoneForm">
+      
+ <div class="member-ship-container">
+           
+            <p>กรอกข้อมูลลูกค้าเบื้องต้น</p>
+            <!-- ช่องเลือกเป็นสมาชิก/ไม่เป็นสมาชิก -->
+            <label for="membership">สถานะสมาชิก </label>
+              <br>
+              
+              <input type="radio" id="member" name="membership" value="member" />
+              <label for="member">เป็นสมาชิก </label>
+
+              
+              <input type="radio" id="non-member" name="membership" value="non-member" />
+              <label for="non-member">ไม่เป็นสมาชิก</label>
+       
+        </div>
+
+        <div class="sex-section">
+<!-- ช่องเลือกเพศ -->
+<label for="gender">เพศ
+    <br>
+  <input type="radio" id="male" name="gender" value="male"  />
+  <label for="male">ชาย</label>
+
+
+  <input type="radio" id="female" name="gender" value="female" />
+  <label for="female">หญิง</label>
+
+
+  <input type="radio" id="other" name="gender" value="other" />
+  <label for="other">อื่นๆ</label>
+</label>
+
+</div>
+
+
+<div class="cotainer-age">
+<label for="age">ช่วงอายุ
+    <br>
+    <input type="radio" id="age1" name="age" value="ต่ำกว่า 25 ปี"  />
+    <label for="age1">ต่ำกว่า 25 ปี</label>
+  <br>
+    <input type="radio" id="age2" name="age" value="25-34"  />
+    <label for="age2">25 - 34 ปี</label>
+  <br>
+    <input type="radio" id="age3" name="age" value="35-44"  />
+    <label for="age3">35 - 44 ปี</label>
+  <br>
+    <input type="radio" id="age4" name="age" value="45-54"  />
+    <label for="age4">45 - 54 ปี</label>
+  <br>
+    <input type="radio" id="age5" name="age" value="55-up"  />
+    <label for="age5">55 ปีขึ้นไป</label>
+  </label>
+</div>
+
+<label for="Phone">เบอร์โทรศัพท์ลูกค้า</label>
+<input type="text" id="phoneNumber" placeholder="กรุณากรอกเบอร์โทรศัพท์" maxlength="10" required />
+
+
+<div class="sale-data">   
+<p>กรอกข้อมูลพนักงาน</p>
+ <!-- ช่องกรอกชื่อพนักงาน -->
+  <label for="Name-sale">ชื่อพนักงาน</label>
+ <input type="text" id="employeeName" placeholder="กรุณากรอกชื่อพนักงาน"  />
+
+ <div class="form-group">
+    <label>สาขา</label>
+    <input list="branchList" id="dropdown" placeholder="พิมพ์หรือเลือก..." >
+    <datalist id="branchList">
+    
+        <option value=" สาขา Jungceylon ภูเก็ต">
+        <option value=" สาขา เซ็นทรัลนครปฐม">
+        <option value="สาขา เซ็นทรัลนครสวรรค์">
+        <option value="สาขา เซ็นทรัลพระราม 2 ชั้น 1">
+        <option value="สาขา เซ็นทรัลพลาซ่าระยอง">
+        <option value=" สาขา เซ็นทรัลพลาซ่าศรีราชา">
+        <option value="สาขา เซ็นทรัลพัทยา">
+        <option value="สาขา เซ็นทรัลเฟสติวัลเชียงใหม่">
+        <option value=" สาขา เซ็นทรัลเฟสติวัลภูเก็ต">
+        <option value=" สาขา เซ็นทรัลเวสต์วิลล์">
+        <option value="สาขา เซ็นทรัลเวิลด์">
+        <option value="สาขา เซ็นทรัลอยุธยา">
+        <option value=" สาขา ฟิวเจอร์ พาร์ค รังสิต">
+        <option value="สาขา เซ็นทรัลป่าตอง">
+        <option value="สาขา เซ็นทรัลปิ่นเกล้า">
+    </datalist>
+  </div>
+
+</div>
+
+        <button type="submit" id="startGameButton" disabled>เริ่ม</button>
+      </form>
+    </div>
+
+    <div id="game-container">
+      <h2>information</h2>
+      <div id="question-container">
+        <div id="question-text"></div>
+        <div id="choices-container"></div>
+        <div id="detail-container">
+          <label for="detail-input">รายละเอียดเพิ่มเติม (ถ้ามี):</label>
+          <input type="text" id="detail-input" placeholder="กรอกรายละเอียดเกี่ยวกับคำตอบของคุณ" />
+        </div>
+      </div>
+      <div class="container-botton-b-n">
+        <button id="back-button" disabled>ย้อนกลับ</button>
+        <button id="next-button" disabled>ถัดไป</button>
+
+      </div>
+
+    </div>
+
+    <div id="popup">
+      <p>คุณต้องการบันทึกข้อมูลหรือไม่?</p>
+      <button id="save-button">ตกลง</button>
+      <button id="cancel-button">ยกเลิก</button>
+    </div>
+
+  </div>
+
+  </div>
+
+
+
+
+  <script>
+    const questions = [
+      {
+        question: "กรุณาเลือกรูปโครงหน้าของลูกค้า",
+        choices: [
+          { text: "หน้ารูปเพชร (Diamond Face)", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/1.png" },
+          { text: "หน้ารูปหัวใจ (Heart-shaped Face)", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/2.png" },
+          { text: "หน้ารูปสี่เหลี่ยม (Square Face)", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/3.png" },
+          { text: "หน้ารูปไข่ (Oval Face)", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/4.png" },
+          { text: "หน้ากลม (Round Face)", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/5.png" },
+          { text: "หน้ารูปสามเหลี่ยม (Triangle Face)", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/6.png" },
+          { text: "หน้ายาว (Oblong or Rectangular Face)", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/7.png" }
+        ]
+      },
+      {
+        question: "กรุณาเลือกลักษณะใบหูและติ่งหูของลูกค้า",
+        choices: [
+          { text: "หูทรงมน (Round or Soft Oval Ear)", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/ear/01.png" },
+          { text: "หูทรงเรียบ (Flat or Subtle Ear)", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/ear/02.png" },
+          { text: "หูทรงหนา (Thick or Bulky Ear)", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/ear/03.png" },
+          { text: "หูทรงอิสระ (Free Earlobes)", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/ear/04.png" }
+        ]
+      },
+      {
+        question: "กรุณาเลือกลักษณะมือและนิ้วของลูกค้า",
+        choices: [
+          { text: "มาตรฐาน", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/hand/1.png" },
+          { text: "รูปช้อน", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/hand/2.png" },
+          { text: "เรียวเล็ก", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/hand/3.png" },
+          { text: "รูปกรวย", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/hand/4.png" },
+          { text: "สี่เหลี่ยม", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/hand/6.png" },
+          { text: "เรียวยาว", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/hand/5.png" }
+        ]
+      },
+      {
+        question: "กรุณาเลือกลักษณะข้อมือของลูกค้า",
+        choices: [
+          { text: "ข้อมือผอม", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/Wrist/1.png" },
+          { text: "ข้อมือได้สัดส่วน", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/Wrist/2.png" },
+          { text: "ข้อมืออวบอิ่ม", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/Wrist/3.png" }
+        ]
+      },
+      {
+        question: "กรุณาเลือกลักษณะลำคอของลูกค้า",
+        choices: [
+          { text: "เรียวยาว", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/Neck/1.png" },
+          { text: "เรียวเล็ก", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/Neck/2.png" },
+          { text: "อวบอิ่ม", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/Neck/3.png" },
+          { text: "ทรงกระบอก", img: "https://ngg-web-jew.s3.ap-southeast-1.amazonaws.com/web/pages/information-2025/Neck/4.png" }
+        ]
+      }
+    ];
+  
+    let currentQuestionIndex = 0;
+    let selectedChoice = null;
+    const answers = [];
+    let phoneNumber = null;
+    let gender = null;
+let ageGroup = null;
+let employeeName = null;
+let branch = null;
+let membershipStatus = null;
+  
+    const phoneInput = document.getElementById("phoneNumber");
+    const startGameButton = document.getElementById("startGameButton");
+  
+    phoneInput.addEventListener("input", () => {
+      startGameButton.disabled = phoneInput.value.length !== 10;
+    });
+  
+// ฟังก์ชันสำหรับโหลดคำถาม
+function loadQuestion() {
+  const currentQuestion = questions[currentQuestionIndex];
+  document.getElementById("question-text").textContent = currentQuestion.question;
+  const choicesContainer = document.getElementById("choices-container");
+  choicesContainer.innerHTML = "";
+  document.getElementById("detail-input").value = ""; // รีเซ็ตช่อง detail
+
+  // ตรวจสอบและตั้งค่าปุ่มย้อนกลับ
+  document.getElementById("back-button").disabled = currentQuestionIndex === 0;
+
+  currentQuestion.choices.forEach((choice) => {
+    const choiceButton = document.createElement("div");
+    choiceButton.className = "choice";
+    choiceButton.innerHTML = `
+      <img src="${choice.img}" alt="${choice.text}">
+      <p>${choice.text}</p>
+    `;
+    choiceButton.onclick = function () {
+      document.querySelectorAll(".choice").forEach((btn) => btn.classList.remove("selected"));
+      choiceButton.classList.add("selected");
+      selectedChoice = choice.text;
+      document.getElementById("next-button").disabled = false;
+    };
+
+    // เช็กว่าเคยเลือกคำตอบไว้แล้วหรือไม่
+    if (answers[currentQuestionIndex]?.choice === choice.text) {
+      choiceButton.classList.add("selected");
+      selectedChoice = choice.text;
+      document.getElementById("next-button").disabled = false;
+    }
+
+    choicesContainer.appendChild(choiceButton);
+  });
+
+  // เติมรายละเอียดคำตอบหากมี (แก้ไขส่วนนี้)
+  if (answers[currentQuestionIndex]?.detail) {
+    document.getElementById("detail-input").value = answers[currentQuestionIndex].detail;
+  }
+}
+
+
+document.getElementById("back-button").addEventListener("click", function () {
+  // บันทึกคำตอบปัจจุบันก่อนย้อนกลับ
+  const detailInput = document.getElementById("detail-input").value;
+  if (selectedChoice) {
+    answers[currentQuestionIndex] = { choice: selectedChoice, detail: detailInput };
+  }
+
+  if (currentQuestionIndex > 0) {
+    currentQuestionIndex--;
+    loadQuestion(); // โหลดคำถามก่อนหน้า
+    selectedChoice = answers[currentQuestionIndex]?.choice || null; // กำหนดค่า choice ที่เคยเลือกไว้
+  }
+});
+
+  
+    document.getElementById("phoneForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      phoneNumber = phoneInput.value;
+
+      // เก็บข้อมูลที่กรอกในฟอร์ม
+  gender = document.querySelector('input[name="gender"]:checked')?.value;
+  ageGroup = document.querySelector('input[name="age"]:checked')?.value;
+  employeeName = document.getElementById("employeeName").value;
+  branch = document.getElementById("dropdown").value;
+  membershipStatus = document.querySelector('input[name="membership"]:checked')?.value;
+
+
+      document.getElementById("phone-form-container").style.display = "none";
+      document.getElementById("game-container").style.display = "block";
+      loadQuestion();
+    });
+  
+document.getElementById("next-button").addEventListener("click", function () {
+  const detailInput = document.getElementById("detail-input").value;
+  if (selectedChoice) {
+    answers[currentQuestionIndex] = { choice: selectedChoice, detail: detailInput }; // บันทึกข้อมูลคำถามปัจจุบัน
+  }
+
+  if (currentQuestionIndex < questions.length - 1) {
+    currentQuestionIndex++;
+    loadQuestion(); // โหลดคำถามถัดไป
+    selectedChoice = null; // รีเซ็ตตัวเลือก
+    document.getElementById("next-button").disabled = true;
+  } else {
+    document.getElementById("game-container").style.display = "none";
+    document.getElementById("popup").style.display = "block";
+  }
+});
+
+  
+    document.getElementById("save-button").addEventListener("click", function () {
+      google.script.run.saveQuizData(phoneNumber, gender, ageGroup, employeeName, branch, membershipStatus, answers);
+      alert("ข้อมูลของคุณถูกบันทึกแล้ว!");
+      resetGame();
+   });
+  
+   function resetGame() {
+  document.getElementById("popup").style.display = "none";
+  document.getElementById("game-container").style.display = "none";
+  document.getElementById("phone-form-container").style.display = "block";
+
+  // รีเซ็ตค่าของช่องโทรศัพท์
+  phoneInput.value = "";
+
+  // รีเซ็ตค่าของฟอร์มอื่นๆ ให้เป็นค่าว่าง
+   membershipStatus = document.querySelector('input[name="membership"]:checked').checked = false;
+ gender = document.querySelector('input[name="gender"]:checked').checked = false;
+  ageGroup = document.querySelector('input[name="age"]:checked').checked = false;
+  document.getElementById("employeeName").value = ""; // รีเซ็ตช่องชื่อพนักงาน
+  document.getElementById("dropdown").value = ""; // รีเซ็ต dropdown branch
+
+  
+  // รีเซ็ตค่าของเกม
+  currentQuestionIndex = 0;
+  selectedChoice = null;
+  answers.length = 0;
+  
+}
+
+
+  </script>
+
+  </body>
+</html>
